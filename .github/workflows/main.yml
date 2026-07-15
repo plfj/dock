@@ -167,13 +167,13 @@ jobs:
     steps:
       # ── Checkout ─────────────────────────────────────────────────────────────
       - name: Checkout repository
-        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd #v6.0.2
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 #v7.0.0
         with:
           fetch-depth: 0
 
       # ── QEMU (multi-arch support, future-proof) ───────────────────────────────
       - name: Set up QEMU
-        uses: docker/setup-qemu-action@06116385d9baf250c9f4dcb4858b16962ea869c3 #v4.1.0
+        uses: docker/setup-qemu-action@96fe6ef7f33517b61c61be40b68a1882f3264fb8 #v4.2.0
 
       # ── Docker Buildx ─────────────────────────────────────────────────────────
       - name: Set up Docker Buildx
@@ -219,7 +219,7 @@ jobs:
       # ── Build (+ push if not PR) ──────────────────────────────────────────────
       - name: Build and push image
         id: build
-        uses: docker/build-push-action@f9f3042f7e2789586610d6e8b85c8f03e5195baf #v7.2.0
+        uses: docker/build-push-action@53b7df96c91f9c12dcc8a07bcb9ccacbed38856a #v7.3.0
         with:
           context: .
           file: ./Dockerfile
@@ -293,7 +293,7 @@ jobs:
         continue-on-error: true   # never block publish on scan findings
 
       - name: Upload Trivy SARIF results
-        uses: github/codeql-action/upload-sarif@7211b7c8077ea37d8641b6271f6a365a22a5fbfa #v4.36.0
+        uses: github/codeql-action/upload-sarif@8aad20d150bbac5944a9f9d289da16a4b0d87c1e #v4.36.2
         if: always() && needs.prepare.outputs.should_push == 'true'
         with:
           sarif_file: trivy-${{ matrix.ubuntu_version }}.sarif
